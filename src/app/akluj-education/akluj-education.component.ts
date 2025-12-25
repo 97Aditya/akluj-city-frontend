@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { DataService } from '../services/data.service';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { TokenStorageService } from '../services/token-storage.service';
 
 interface Education {
@@ -20,13 +20,13 @@ interface Education {
 export class AklujEducationComponent implements OnInit {
 
   educationList: Education[] = [];
-  educationForm!: FormGroup;
+  educationForm!: UntypedFormGroup;
   addNew: boolean = false;
   editIndex: number | null = null;
   selectedFile: File | null = null;
   previewUrl: string | ArrayBuffer | null = null;
 
-  constructor(private fb: FormBuilder, private dataService: DataService, public tokenService: TokenStorageService) { }
+  constructor(private fb: UntypedFormBuilder, private dataService: DataService, public tokenService: TokenStorageService) { }
 
   ngOnInit(): void {
     this.initialiseForm();

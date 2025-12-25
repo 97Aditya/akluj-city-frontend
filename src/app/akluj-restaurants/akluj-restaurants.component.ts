@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormArray, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormArray, UntypedFormGroup, Validators } from '@angular/forms';
 import { RestaurantService } from '../services/restaurant.service';
 import { TokenStorageService } from '../services/token-storage.service';
 
@@ -21,7 +21,7 @@ export class AklujRestaurantsComponent implements OnInit {
   // UI / forms
   loading = false;
   addFormVisible = false;
-  form!: FormGroup;
+  form!: UntypedFormGroup;
   isEditing = false;
   editId: number | null = null;
 
@@ -42,7 +42,7 @@ export class AklujRestaurantsComponent implements OnInit {
   reviewsFor: Restaurant | null = null;
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private svc: RestaurantService,
     public tokenService: TokenStorageService
   ) { }
@@ -66,8 +66,8 @@ export class AklujRestaurantsComponent implements OnInit {
     });
   }
 
-  get menu(): FormArray {
-    return this.form.get('menu') as FormArray;
+  get menu(): UntypedFormArray {
+    return this.form.get('menu') as UntypedFormArray;
   }
 
   addMenuItem(item?: MenuItem) {

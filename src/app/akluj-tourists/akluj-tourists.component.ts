@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TouristService } from '../services/tourist.service';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { TokenStorageService } from '../services/token-storage.service';
 
@@ -28,7 +28,7 @@ export class AklujTouristsComponent implements OnInit {
 
   backendUrl = 'http://localhost:8080';
   places: TouristPlace[] = [];
-  placeForm!: FormGroup;
+  placeForm!: UntypedFormGroup;
   showForm = false;
   editIndex: number | null = null;
   previewImages: string[] = [];
@@ -45,7 +45,7 @@ export class AklujTouristsComponent implements OnInit {
   currentMediaList: { type: 'image' | 'video'; src: string }[] = [];
 
   constructor(
-    private fb: FormBuilder,
+    private fb: UntypedFormBuilder,
     private touristService: TouristService,
     private sanitizer: DomSanitizer,
     public tokenService: TokenStorageService
