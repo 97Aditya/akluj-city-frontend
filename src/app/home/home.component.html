@@ -1,0 +1,82 @@
+<div class="home-container">
+
+  <!-- Hero Section -->
+  <section class="hero scenic-bg">
+    <div class="hero-content">
+        <h1>Welcome to <span class="highlight">Akluj</span> 🌸</h1>
+        <p class="tagline">The cultural heart of Maharashtra</p>
+        <button routerLink="/gallery" class="explore-btn">📸 Explore Gallery</button>
+      </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <h2> <span class="hover-link" (click)="navigateToAbout()">About Akluj</span></h2>
+    <p>
+      Akluj is a vibrant town in the Solapur district, Maharashtra. Known for its
+      rich cultural heritage, temples, and scenic landscapes along the Nira River,
+      it blends tradition with progress and warmth.
+    </p>
+
+    <div class="about-grid">
+      <div>
+        <h3>🏛️ Heritage</h3>
+        <p>Home to the Aklaidevi Temple and historic Maratha-era architecture.</p>
+      </div>
+      <div>
+        <h3>🌾 Agriculture</h3>
+        <p>Akluj is one of Maharashtra’s top sugarcane and grape-producing regions.</p>
+      </div>
+      <div>
+        <h3>🎭 Festivals</h3>
+        <p>Colorful fairs, cultural events, and traditional yatras fill the town’s calendar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore Map Section -->
+  <section class="map-section">
+    <h2>Explore Akluj on the Map</h2>
+    <div class="map-container">
+      <img src="assets/images/aklujMap.png" alt="Akluj Map" />
+    </div>
+  </section>
+
+ <!-- Highlights Section -->
+  <section class="highlights-banner">
+    <h2>Highlights of Akluj</h2>
+    <div class="banner">
+      <div class="banner-slide" *ngFor="let slide of slides; let i = index" [class.active]="i === currentSlide">
+        <img [src]="slide.imgUrl" [alt]="slide.title" class="slide-image" />
+        <div class="slide-text">
+          <h3>{{ slide.title }}</h3>
+          <p>{{ slide.desc }}</p>
+        </div>
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button class="prev" (click)="prevSlide()">&#10094;</button>
+      <button class="next" (click)="nextSlide()">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- Popular Places Section -->
+  <section class="places">
+    <h2>Popular Places in Akluj</h2>
+    <div class="places-grid">
+      <div class="place-card" *ngFor="let place of places">
+        <img [src]="place.img" [alt]="place.name" />
+        <h3>{{ place.name }}</h3>
+        <p>{{ place.desc }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Plan Your Visit to Akluj</h2>
+    <p>Discover its beauty, history, and hospitality.</p>
+    <button routerLink="/contact">📞 Contact Us</button>
+  </section>
+
+</div>

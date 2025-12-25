@@ -1,0 +1,36 @@
+<div class="register-container">
+  <h2>Create Account</h2>
+
+  <form (ngSubmit)="register()" #registerForm="ngForm">
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" [(ngModel)]="registerData.username" name="username" required />
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="registerData.email" name="email" required />
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" [(ngModel)]="registerData.password" name="password" required />
+    </div>
+
+    <div class="form-group">
+      <label>Role</label>
+      <select [(ngModel)]="selectedRole" name="role" required>
+        <option *ngFor="let role of availableRoles" [value]="role">{{ role }}</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn-register">Register</button>
+
+    <p class="message">{{ message }}</p>
+
+    <p class="redirect">
+      Already have an account?
+      <a routerLink="/login">Login here</a>
+    </p>
+  </form>
+</div>

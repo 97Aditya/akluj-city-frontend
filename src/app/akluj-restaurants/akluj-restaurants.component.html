@@ -1,0 +1,162 @@
+<div class="akluj-rest-wrap">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <h2>Akluj Restaurants</h2>
+    <div class="actions">
+      <button class="btn primary" (click)="startAdd()" *ngIf="tokenService.isAdmin()">+ Add Restaurant</button>
+      <button *ngIf="addFormVisible" type="button" class="cancel-btn" (click)="cancelAddForm()">Cancel</button>
+      <div class="filters">
+        <button [class.active]="filter==='all'" (click)="setFilter('all')">All</button>
+        <button [class.active]="filter==='veg'" (click)="setFilter('veg')">Veg</button>
+        <button [class.active]="filter==='nonveg'" (click)="setFilter('nonveg')">Non-Veg</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ADD / EDIT FORM PANEL -->
+  <section class="form-panel" *ngIf="addFormVisible || isEditing">
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <div class="row">
+        <input formControlName="name" placeholder="Restaurant name" />
+        <input formControlName="location" placeholder="Location" />
+        <select formControlName="type">
+          <option value="veg">Veg</option>
+          <option value="nonveg">Nonveg</option>
+          <option value="both">Veg and Nonveg</option>
+        </select>
+      </div>
+
+      <textarea formControlName="description" placeholder="Short description"></textarea>
+
+      <div class="upload-row">
+        <label>Main photos</label>
+        <input type="file" (change)="onMainImageSelected($event)" accept="image/*" />
+        <div class="previews">
+          <img *ngFor="let url of uploadedImageUrls" [src]="backendUrl + url" />
+        </div>
+      </div>
+
+      <!-- MENU SECTION -->
+      <div class="menu-section">
+        <h4>Menu</h4>
+        <div formArrayName="menu">
+          <div *ngFor="let item of menu.controls; let i = index" [formGroupName]="i" class="menu-item">
+            <input formControlName="name" placeholder="Dish name" />
+            <input formControlName="category" placeholder="Category" />
+            <input type="number" formControlName="price" placeholder="Price" />
+            <input type="file" (change)="onMenuItemImageSelected($event, i)" accept="image/*" />
+            <img *ngIf="menu.at(i).value.imageUrl" [src]="backendUrl + menu.at(i).value.imageUrl" />
+            <button type="button" (click)="removeMenuItem(i)">Remove</button>
+          </div>
+        </div>
+        <button type="button" (click)="addMenuItem()">+ Add item</button>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit">{{ isEditing ? 'Update' : 'Save' }}</button>
+        <button type="button" (click)="startAdd()">Reset</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- CARDS GRID -->
+  <section class="cards-grid">
+    <article *ngFor="let r of restaurants" class="card">
+      <div class="card-img">
+        <img *ngIf="r.images?.length" [src]="backendUrl + (r.images?.[0] || '')" alt="Restaurant image" />
+        <div class="badge">
+          <button (click)="showReviews(r)">{{ avgRating(r) }} ★ ({{ r.reviews?.length || 0 }})</button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <h3>{{ r.name }}</h3>
+        <div class="meta">{{ r.location }} • {{ r.type }}</div>
+        <p class="desc">{{ r.description }}</p>
+
+        <div class="card-actions">
+          <button (click)="startEdit(r)" *ngIf="tokenService.isAdmin()">Edit</button>
+          <button (click)="delete(r)" *ngIf="tokenService.isAdmin()">Delete</button>
+          <button (click)="openBooking(r)">Book Table</button>
+          <button (click)="openReview(r)">Review</button>
+        </div>
+
+        <div class="menu-preview">
+          <div *ngFor="let m of r.menu || []" class="menu-card">
+            <img *ngIf="m.imageUrl" [src]="backendUrl + m.imageUrl" />
+            <div>
+              <div class="mname">{{ m.name }}</div>
+              <div class="mprice">₹{{ m.price }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal" *ngIf="bookingModalOpen">
+    <div class="modal-backdrop" (click)="closeBooking()"></div>
+    <div class="modal-panel">
+      <h3>Book a table at {{ bookingFor?.name }}</h3>
+      <form #bk="ngForm" (ngSubmit)="submitBooking(bk.value)">
+        <input name="name" ngModel placeholder="Your name" required />
+        <input name="phone" ngModel placeholder="Phone" required />
+        <input name="guests" type="number" ngModel placeholder="Guests" required />
+        <input name="datetime" type="datetime-local" ngModel required />
+        <textarea name="notes" ngModel placeholder="Notes"></textarea>
+        <div class="modal-actions">
+          <button type="submit">Book</button>
+          <button type="button" (click)="closeBooking()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD REVIEW MODAL -->
+  <div class="modal" *ngIf="reviewModalOpen">
+    <div class="modal-backdrop" (click)="closeReview()"></div>
+    <div class="modal-panel">
+      <h3>Leave review for {{ reviewFor?.name }}</h3>
+      <form #rv="ngForm" (ngSubmit)="submitReview(rv.value)">
+        <input name="name" ngModel placeholder="Your name" />
+        <select name="rating" ngModel required>
+          <option value="">Rate</option>
+          <option *ngFor="let s of [5,4,3,2,1]" [value]="s">{{s}}</option>
+        </select>
+        <textarea name="comment" ngModel placeholder="Comment"></textarea>
+        <div class="modal-actions">
+          <button type="submit">Submit</button>
+          <button type="button" (click)="closeReview()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIEW ALL REVIEWS MODAL -->
+  <div class="modal" *ngIf="reviewsModalOpen">
+    <div class="modal-backdrop" (click)="closeReviewsList()"></div>
+    <div class="modal-panel reviews-panel">
+      <h3>Reviews for {{ reviewsFor?.name }}</h3>
+
+      <div *ngIf="!reviewsFor?.reviews?.length">
+        <p>No reviews yet.</p>
+      </div>
+
+      <div *ngFor="let rv of reviewsFor?.reviews" class="review-box">
+        <div class="rv-header">
+          <strong>{{ rv.author || 'Anonymous' }}</strong>
+          <span class="stars">{{ rv.rating }} ★</span>
+        </div>
+        <p>{{ rv.comment }}</p>
+        <small>{{ rv.createdAt | date:'medium' }}</small>
+      </div>
+
+      <div class="modal-actions">
+        <button (click)="closeReviewsList()">Close</button>
+      </div>
+    </div>
+  </div>
+
+</div>

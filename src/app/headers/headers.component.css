@@ -1,0 +1,71 @@
+/* Header Container */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: linear-gradient(90deg, #2c3e50, #4ca1af); /* Dark-blue gradient */
+  color: white;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 2px solid #ffcc00; /* subtle gold accent */
+}
+
+/* Logo Section */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.app-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ffcc00; /* Gold text for title */
+  font-family: 'Georgia', serif;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  gap: 20px;
+  background-color: rgba(29, 53, 87, 0.8); /* Slight transparent background */
+  padding: 8px 15px;
+  border-radius: 10px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s;
+  padding: 5px 12px;
+  border-radius: 5px;
+}
+
+.nav-links a:hover {
+  color: #ffcc00;
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.nav-links a.active {
+  color: #ffcc00;
+  font-weight: bold;
+}

@@ -1,0 +1,87 @@
+<h2 class="page-title">
+  Education in Akluj
+  <button class="add-btn" (click)="addEducation()" *ngIf="tokenService.isAdmin()">+ Add Education</button>
+</h2>
+
+<div class="form-container" *ngIf="addNew">
+  <form [formGroup]="educationForm" (ngSubmit)="onSave()" class="education-form">
+    <div class="form-group">
+      <label for="name">Name:</label>
+      <input type="text" name="name" formControlName="name" />
+    </div>
+
+    <div class="form-group">
+      <label for="type">Type:</label>
+      <input type="text" name="type" formControlName="type" />
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description:</label>
+      <textarea name="description" formControlName="description" [ngClass]="{
+      'is-invalid': educationForm.get('description')?.touched && educationForm.get('description')?.invalid,
+      'is-valid': educationForm.get('description')?.touched && educationForm.get('description')?.valid
+      }" rows="4"></textarea>
+      <!-- Remaining characters -->
+      <div class="text-muted small">
+        {{ 500 - (educationForm.get('description')?.value?.length || 0) }} characters remaining
+      </div>
+      <!-- Error messages -->
+      <div *ngIf="educationForm.get('description')?.touched && educationForm.get('description')?.invalid"
+        class="text-danger">
+
+        <small *ngIf="educationForm.get('description')?.hasError('maxlength')">
+          Description reach its text limit.
+        </small>
+
+        <small *ngIf="educationForm.get('description')?.hasError('minlength')">
+          Description must be at least 10 characters long.
+        </small>
+
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="website">website:</label>
+      <input type="text" name="website" formControlName="website" />
+    </div>
+
+    <!-- 📸 Image Upload
+    <div class="form-group">
+      <label for="photo">Photo:</label>
+      <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+    </div>  -->
+
+    <!-- 🖼 Image Preview -->
+    <!--  <div *ngIf="previewUrl" class="image-preview">
+      <img [src]="previewUrl" alt="Preview" />
+    </div> -->
+
+    <button type="submit" class="save-btn" [disabled]="!educationForm.valid">
+      Save
+    </button>
+    <button type="button" class="cancel-btn" (click)="resetForm()">
+      Cancel
+    </button>
+  </form>
+</div>
+
+<hr />
+
+<div class="education-cards">
+  <div *ngFor="let edu of educationList; let i = index" class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h3 class="edu-name" (click)="openWebsite(edu.website)">
+        {{ edu.name }}
+      </h3>
+      <span class="edu-type">{{ edu.type }}</span>
+      <div class="card-actions" *ngIf="tokenService.isAdmin()">
+        <!-- Edit Icon -->
+        <i class="bi bi-pencil-square text-primary cursor-pointer me-2" (click)="editEducation(i)"></i>
+        <!-- Delete Icon -->
+        <i class="bi bi-trash text-danger cursor-pointer" (click)="deleteEducation(i)"></i>
+      </div>
+    </div>
+    <!-- Optional image -->
+    <!-- <img *ngIf="edu.photo" [src]="edu.photo" alt="Education photo" class="edu-photo" /> -->
+    <p class="edu-desc">{{ edu.description }}</p>
+  </div>
+</div>

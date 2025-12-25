@@ -1,0 +1,278 @@
+/* =============================
+   General Layout
+============================= */
+.home-container {
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  text-align: center;
+  overflow-x: hidden;
+  background-color: #f0ecf1;
+}
+
+/* =============================
+   Hero Section
+============================= */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  overflow: hidden;
+}
+
+.hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(70%);
+  
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgb(243, 7, 7);
+  text-align: center;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+.fade-image {
+  width: 100%;
+  height: 300px;
+  background-image: url("../../assets/images/tree-background.png");
+  background-size: cover;
+  background-position: center;
+
+  /* Fade effect */
+  mask-image: linear-gradient(to right, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, black 70%, transparent 100%);
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.hero-content span {
+  color: #ffb400;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  margin-bottom: 24px;
+  color: #bb2e2e;
+}
+.explore-btn:hover {
+  transform: scale(1.05);
+  background: #ffe7d6;
+}
+.cta-btn {
+  background-color: #ff7b00;
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  background-color: #ff9800;
+  transform: scale(1.05);
+}
+
+/* =============================
+   About Section
+============================= */
+.about {
+  padding: 70px 20px;
+  background-color: #fafafa;
+  line-height: 1.7;
+}
+
+.about h2 {
+  color: #ff7b00;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.about p {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  color: #444;
+}
+
+.hover-link {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.hover-link:hover {
+  color: #0a58ca; /* darker shade on hover */
+  text-decoration: underline;
+}
+
+/* =============================
+   Highlights / Banner Section
+============================= */
+.highlights-banner {
+  position: relative;
+  padding: 80px 0;
+  background: linear-gradient(180deg, #fff6ee, #fff);
+}
+
+.highlights-banner h2 {
+  color: #ff7b00;
+  margin-bottom: 40px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* Banner Container */
+.banner {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Each Slide */
+.banner-slide {
+  display: none;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.banner-slide.active {
+  display: block;
+}
+
+/* Slide Image */
+.slide-image {
+  width: 100%;
+  height: 400px; /* fixed image height */
+  object-fit: cover;
+  border-radius: 15px 15px 0 0;
+}
+
+/* Slide Text */
+.slide-text {
+  background: white;
+  padding: 20px;
+  border-radius: 0 0 15px 15px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.slide-text h3 {
+  color: #ff7b00;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.slide-text p {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* =============================
+   Banner Arrows
+============================= */
+.prev,
+.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 123, 0, 0.9);
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 5;
+}
+
+.prev:hover,
+.next:hover {
+  background-color: #ff9800;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prev {
+  left: 18px;
+}
+
+.next {
+  right: 18px;
+}
+
+/* =============================
+   Animations
+============================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.banner-slide.active {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* =============================
+   Responsive Design
+============================= */
+@media (max-width: 1024px) {
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .slide-image {
+    height: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .slide-image {
+    height: 250px;
+  }
+
+  .cta-btn {
+    padding: 10px 22px;
+  }
+
+  .about {
+    padding: 50px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .slide-image {
+    height: 220px;
+  }
+
+  .slide-text p {
+    font-size: 0.9rem;
+  }
+}

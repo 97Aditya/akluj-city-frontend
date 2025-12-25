@@ -1,0 +1,16 @@
+<header class="app-headers">
+  <div class="logo-container">
+    <img src="../../assets/images/aditya info logo.png" alt="App Logo" class="logo" />
+    <span class="app-title" appBackgroundColor>{{title | greet}}</span>
+  </div>
+<hr />
+<nav class="nav-links">
+    <a routerLink="/home" routerLinkActive="active"> Home</a> |
+    <a routerLink="/education" routerLinkActive="active">Akluj Education</a> |
+    <a routerLink="/restaurants" routerLinkActive="active">Akluj Restaurants</a> |
+    <a routerLink="/tourists" routerLinkActive="active">Akluj Tourists</a> |
+    <a routerLink="/about" routerLinkActive="active">About Us</a>
+    <a style="cursor: pointer;" *ngIf="tokenService.getToken()" (click)="logout()">Logout</a>
+</nav>
+</header>
+<hr />
