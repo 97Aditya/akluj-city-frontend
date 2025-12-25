@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { DataService } from '../services/data.service';
-import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { TokenStorageService } from '../services/token-storage.service';
+import { CommonModule } from '@angular/common';
 
 interface Education {
   id?: number;
@@ -14,6 +15,8 @@ interface Education {
 
 @Component({
   selector: 'app-akluj-education',
+  standalone: true,
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './akluj-education.component.html',
   styleUrls: ['./akluj-education.component.css']
 })

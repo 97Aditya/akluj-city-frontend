@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { TouristService } from '../services/tourist.service';
-import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { TokenStorageService } from '../services/token-storage.service';
+import { CommonModule } from '@angular/common';
 
 interface TouristPlace {
   id?: number;
@@ -21,6 +22,8 @@ interface ModalMedia {
 
 @Component({
   selector: 'app-akluj-tourists',
+  standalone: true,
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './akluj-tourists.component.html',
   styleUrls: ['./akluj-tourists.component.css']
 })

@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
 import { AklujEducationComponent } from './akluj-education/akluj-education.component';
 import { AklujRestaurantsComponent } from './akluj-restaurants/akluj-restaurants.component';
@@ -7,13 +6,11 @@ import { AklujTouristsComponent } from './akluj-tourists/akluj-tourists.componen
 import { AklujAboutComponent } from './akluj-about/akluj-about.component';
 import { GalleryComponent } from './gallery/gallery.component';
 import { ContactComponent } from './contact/contact.component';
-import { LoginComponent } from './login/login.component';
-import { RegisterComponent } from './register/register.component';
 import { AuthGuard } from './guards/auth.guard';
 
-const routes: Routes = [
-  { path: 'login', component: LoginComponent },
-  { path: 'register', component: RegisterComponent },
+export const routes: Routes = [
+  { path: 'login', loadComponent: () => import('./login/login.component').then(m => m.LoginComponent) },
+  { path: 'register', loadComponent: () => import('./register/register.component').then(m => m.RegisterComponent) },
   { path: 'home', component: HomeComponent, canActivate:[AuthGuard]},
   { path: 'education', component: AklujEducationComponent,canActivate:[AuthGuard] },
   { path: 'restaurants', component: AklujRestaurantsComponent, canActivate:[AuthGuard] },
@@ -25,9 +22,3 @@ const routes: Routes = [
   { path: '**', redirectTo: 'home' }
 
 ];
-
-@NgModule({
-  imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
-})
-export class AppRoutingModule { }

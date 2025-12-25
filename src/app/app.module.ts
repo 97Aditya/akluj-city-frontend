@@ -1,7 +1,5 @@
 import { ErrorHandler, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
-import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HomeComponent } from './home/home.component';
 import { AklujTouristsComponent } from './akluj-tourists/akluj-tourists.component';
@@ -25,28 +23,26 @@ import { RegisterComponent } from './register/register.component';
 
 @NgModule({
   declarations: [
-    AppComponent,
-    HomeComponent,
-    AklujTouristsComponent,
-    AklujEducationComponent,
-    AklujRestaurantsComponent,
-    AklujAboutComponent,
-    HeadersComponent,
-    FootersComponent,
-    GalleryComponent,
-    ContactComponent,
-    GreetPipe,
-    BackgroundColorDirective,
-    LoaderComponent,
-    LoginComponent,
-    RegisterComponent
+    //AppComponent,
+    //HomeComponent,
+    // AklujTouristsComponent,
+    // AklujEducationComponent,
+    // AklujRestaurantsComponent,
+    // AklujAboutComponent,
+    //HeadersComponent,
+   // FootersComponent,
+    // GalleryComponent,
+    // ContactComponent,
+   // GreetPipe,
+   // BackgroundColorDirective
+    //LoaderComponent
+    // LoginComponent,
+    // RegisterComponent
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule,
     HttpClientModule,
-    FormsModule,
-    ReactiveFormsModule
+    AppComponent
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },

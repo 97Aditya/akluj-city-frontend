@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormArray, UntypedFormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormArray, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RestaurantService } from '../services/restaurant.service';
 import { TokenStorageService } from '../services/token-storage.service';
+import { CommonModule } from '@angular/common';
 
 interface MenuItem { id?: number; name: string; category?: string; price?: number; imageUrl?: string; }
 interface Review { id?: number; author?: string; rating?: number; comment?: string; createdAt?: string; }
@@ -9,6 +10,8 @@ interface Restaurant { id?: number; name?: string; location?: string; type?: str
 
 @Component({
   selector: 'app-akluj-restaurant',
+  standalone: true,
+    imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './akluj-restaurants.component.html',
   styleUrls: ['./akluj-restaurants.component.css']
 })

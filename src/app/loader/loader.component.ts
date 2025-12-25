@@ -4,6 +4,7 @@ import { LoaderService } from '../services/loader.service';
 
 @Component({
   selector: 'app-loader',
+  standalone:true,
   templateUrl: './loader.component.html',
   styleUrls: ['./loader.component.css']
 })

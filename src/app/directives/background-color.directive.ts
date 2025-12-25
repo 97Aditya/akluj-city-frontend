@@ -1,7 +1,8 @@
 import { Directive, ElementRef, Renderer2 } from '@angular/core';
 
 @Directive({
-  selector: '[appBackgroundColor]'
+  selector: '[appBackgroundColor]',
+  standalone:true
 })
 export class BackgroundColorDirective {
 
