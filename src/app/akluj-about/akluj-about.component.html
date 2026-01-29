@@ -1,1 +1,36 @@
-<p>Akluj is a town in Maharashtra's Solapur district, historically significant for its Akluj Fort and its role during the Maratha and Mughal eras. It is named after the goddess Aklai Devi and is situated on the Nira River. The region is agriculturally rich, with a strong presence of co-operative industries and a famous weekly market!</p>
+<div class="about-container">
+
+  <h2 class="title">{{ 'About Akluj City' | capitalize }}</h2>
+
+  <!-- City Overview -->
+  <div class="card">
+    <h3>🏙️ City Overview</h3>
+    <p>{{ cityInfo.description }}</p>
+  </div>
+
+  <!-- Basic Info -->
+  <div class="card">
+    <h3>📍 Location Details</h3>
+    <p><strong>City:</strong> {{ cityInfo.name }}</p>
+    <p><strong>District:</strong> {{ cityInfo.district }}</p>
+    <p><strong>State:</strong> {{ cityInfo.state }}</p>
+  </div>
+
+  <!-- Highlights -->
+  <div class="card">
+    <h3>⭐ Key Highlights</h3>
+    <ul>
+      <li *ngFor="let item of cityInfo.highlights">
+        {{ item }}
+      </li>
+    </ul>
+  </div>
+
+</div>
+
+<div *appAppIfRole="role">
+<label for="USD">Enter USD</label>
+<input name="USD" type="text" [(ngModel)]="amount">
+<P>{{ amount | usdToInr}}</P>
+</div>
+

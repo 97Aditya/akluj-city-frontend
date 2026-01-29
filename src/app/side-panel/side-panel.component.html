@@ -1,0 +1,20 @@
+<div class="overlay" routerLink="/"></div>
+
+<div class="panel">
+    <div class="header">
+         <h3 class="panel-title" appPanelTitle>Side Panel </h3>
+        <button class="close-btn" (click)="onClose()">✖</button>
+    </div>
+
+    <nav class="nav-links">
+        <a routerLink="/panel/about" routerLinkActive="active">About</a>
+        <a routerLink="/panel/user" routerLinkActive="active">User</a>
+        <a routerLink="/panel/contact" routerLinkActive="active">Contact</a>
+        <a routerLink="/panel/gallery" routerLinkActive="active">Gallery</a>
+        <a style="cursor: pointer;" *ngIf="tokenService.getToken()" (click)="logout()">Logout</a>
+    </nav>
+
+    <div class="content">
+        <router-outlet></router-outlet>
+    </div>
+</div>

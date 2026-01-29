@@ -3,10 +3,10 @@
   <!-- Hero Section -->
   <section class="hero scenic-bg">
     <div class="hero-content">
-        <h1>Welcome to <span class="highlight">Akluj</span> 🌸</h1>
-        <p class="tagline">The cultural heart of Maharashtra</p>
-        <button routerLink="/gallery" class="explore-btn">📸 Explore Gallery</button>
-      </div>
+      <h1>Welcome to <span class="highlight">Akluj</span> 🌸</h1>
+      <p class="tagline">The cultural heart of Maharashtra</p>
+      <button (click)="navigateToGallery()" class="explore-btn">📸 Explore Gallery</button>
+    </div>
   </section>
 
   <!-- About Section -->
@@ -38,11 +38,14 @@
   <section class="map-section">
     <h2>Explore Akluj on the Map</h2>
     <div class="map-container">
-      <img src="assets/images/aklujMap.png" alt="Akluj Map" />
+      <a href="https://www.google.com/maps/search/?api=1&query=Akluj,Maharashtra" target="_blank"
+        rel="noopener noreferrer">
+        <img src="assets/images/aklujMap.png" alt="Akluj Map" />
+      </a>
     </div>
   </section>
 
- <!-- Highlights Section -->
+  <!-- Highlights Section -->
   <section class="highlights-banner">
     <h2>Highlights of Akluj</h2>
     <div class="banner">
@@ -76,7 +79,7 @@
   <section class="cta">
     <h2>Plan Your Visit to Akluj</h2>
     <p>Discover its beauty, history, and hospitality.</p>
-    <button routerLink="/contact">📞 Contact Us</button>
+    <button (click)="navigateToContact()">📞 Contact Us</button>
   </section>
 
 </div>

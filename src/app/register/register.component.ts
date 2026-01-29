@@ -7,7 +7,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 @Component({
   selector: 'app-register',
   standalone: true,
-    imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css']
 })
@@ -16,7 +16,7 @@ export class RegisterComponent implements OnInit {
   ngOnInit(): void {
   }
 
- registerData = {
+  registerData = {
     username: '',
     email: '',
     password: '',
@@ -27,7 +27,9 @@ export class RegisterComponent implements OnInit {
   selectedRole = 'ROLE_USER';
   message = '';
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(private authService: AuthService, private router: Router) {
+  }
+
 
   register(): void {
     this.registerData.roles = [this.selectedRole];

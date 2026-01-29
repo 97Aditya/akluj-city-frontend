@@ -54,6 +54,14 @@ export class HomeComponent implements OnInit, OnDestroy {
   this.router.navigate(['/about']);
   }
 
+  navigateToGallery(){
+    this.router.navigate(['panel/gallery']);
+    }
+
+  navigateToContact(){
+    this.router.navigate(['panel/contact']);
+    }
+
   ngOnDestroy(): void {
     clearInterval(this.slideInterval);
   }

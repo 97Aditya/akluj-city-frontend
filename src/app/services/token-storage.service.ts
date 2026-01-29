@@ -9,7 +9,7 @@ const USER_KEY = 'auth-user';
 })
 export class TokenStorageService {
 
-    private jwtHelper = new JwtHelperService();
+  private jwtHelper = new JwtHelperService();
   signOut(): void {
     window.localStorage.clear();
   }
@@ -22,6 +22,10 @@ export class TokenStorageService {
     return localStorage.getItem(TOKEN_KEY);
   }
 
+  isLoggedIn(): boolean {
+    return !!this.getToken();
+  }
+  
   saveUser(user: any): void {
     localStorage.setItem(USER_KEY, JSON.stringify(user));
   }

@@ -14,4 +14,11 @@ export class ContactComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  openGoogleMap() {
+    window.open(
+      'https://www.google.com/maps/search/?api=1&query=Akluj,Maharashtra',
+      '_blank'
+    );
+  }
+
 }

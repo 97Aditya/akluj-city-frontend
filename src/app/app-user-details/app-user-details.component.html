@@ -1,0 +1,45 @@
+<!-- <label for="username">Name: </label>
+{{ user?.username | capitalize }} <br />
+<br /> -->
+
+<div class="user-container">
+
+  <h2 class="title">User Details</h2>
+  <button (click)="openAddUserModal()">+ Add User</button>
+
+  <div *ngIf="showUserForm">
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <label for="name"></label>
+      <input type="text" formControlName="name"  placeholder="name">
+
+
+    </form>
+
+  </div>
+
+  <!-- Profile Card -->
+  <div class="card profile-card">
+    <img
+      src="assets/images/img_avatar.png"
+      alt="User Profile"
+      class="avatar"
+    />
+
+    <h3>{{ user.name | capitalize  }}</h3>
+  </div>
+
+  <!-- Personal Info -->
+  <div class="card">
+    <h3>👤 Personal Information</h3>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Phone:</strong> {{ user.phone }}</p>
+    <p><strong>City:</strong> {{ user.city }}</p>
+  </div>
+
+  <!-- Account Info -->
+  <div class="card">
+    <h3>📅 Account Information</h3>
+    <p><strong>Member Since:</strong> {{ user.joinedOn }}</p>
+  </div>
+
+</div>
