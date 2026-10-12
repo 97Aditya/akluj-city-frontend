@@ -1,27 +1,128 @@
-# Akluj
+# Akluj City Project — Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.2.18.
+## About the Project
 
-## Development server
+Akluj City Project is an Angular-based web application designed to provide information about Akluj city. It offers users a convenient way to explore local education, restaurants, tourist attractions, galleries, and other city-related information through a user-friendly interface.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+The frontend communicates with backend REST APIs to support application functionality.
 
-## Code scaffolding
+## Features
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- User registration and login
+- Home page with city-related information
+- Education and institution details
+- Restaurant information
+- Tourist attractions
+- Gallery and image content
+- About Us and Contact Us pages
+- User dashboard and admin panel, where implemented
+- Angular routing and route guards
+- REST API integration
+- Responsive user interface
 
-## Build
+## Technologies Used
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- Angular
+- TypeScript
+- HTML5
+- CSS3 / SCSS
+- Angular Material
+- Angular Router
+- RxJS
+- HTTP Client
+- JWT authentication, if configured
 
-## Running unit tests
+## Prerequisites
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Install the following before running the application:
 
-## Running end-to-end tests
+- Node.js and npm
+- Angular CLI compatible with the project
+- Git
+- Visual Studio Code (recommended)
+- Running backend API, if the application depends on one
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Installation and Setup
 
-## Further help
+### 1. Clone the Repository
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+git clone https://github.com/97Aditya/akluj-city-frontend.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd <FRONTEND_PROJECT_FOLDER>
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure the Backend API URL
+
+Verify the API base URL in the environment configuration or API service files.
+
+For example:
+
+```typescript
+apiUrl = 'http://localhost:8080';
+```
+
+Use the actual URL and API prefix configured in your backend.
+
+### 5. Start the Development Server
+
+```bash
+ng serve
+```
+
+Open your browser at:
+
+http://localhost:4200/
+
+## Available Commands
+
+| Command | Description |
+|---|---|
+| `npm install` | Installs project dependencies |
+| `ng serve` | Starts the development server |
+| `ng build` | Builds the application |
+| `ng test` | Runs unit tests, if configured |
+
+## Backend Integration
+
+The frontend may require the Akluj City backend to be running for authentication, data retrieval, and other API-dependent features.
+
+Ensure that the backend API URL and CORS configuration are correct.
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── components/
+│   ├── services/
+│   ├── guards/
+│   ├── models/
+│   └── app-routing.module.ts
+├── assets/
+├── environments/
+├── index.html
+└── styles.scss
+```
+
+The structure may vary according to the Angular version and project configuration.
+
+## Author
+
+**Aditya Burade**
+
+Software Developer | Angular | TypeScript | JavaScript
+
+## License
+
+This project is intended for learning and portfolio purposes. Add a license if you intend to distribute it under specific reuse terms.
